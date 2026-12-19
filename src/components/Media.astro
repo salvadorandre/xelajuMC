@@ -1,0 +1,23 @@
+---
+type Props = { alt: string; eager?: boolean; layer?: boolean; class?: string } &
+  ({ kind: 'crest'; file?: never } | { kind?: 'photo'; file: string });
+const { file, alt, kind = 'photo', eager = false, layer = false, class: classes } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const crestUrl = 'https://upload.wikimedia.org/wikipedia/commons/7/71/Escudo_CSD_Xelaj%C3%BA_MC.png';
+---
+<span class:list={['group/media isolate block', kind === 'photo' ? 'overflow-hidden' : 'drop-shadow-[0_12px_28px_rgba(200,16,46,0.45)]', layer ? 'absolute' : 'relative', classes]}>
+  {kind === 'crest' ? (
+    <svg viewBox="0 0 100 110" class="absolute inset-0 size-full text-xela-bone opacity-0 group-data-[failed]/media:opacity-100" aria-hidden="true">
+      <path d="M8 9h84v54c0 22-21 33-42 42C29 96 8 85 8 63Z" fill="#0B1933" stroke="currentColor" stroke-width="2"/>
+      <path d="M10 13h80v20H10z" fill="#C8102E"/>
+      <text x="50" y="62" text-anchor="middle" fill="currentColor" font-size="27" font-family="sans-serif">XMC</text>
+    </svg>
+  ) : (
+    <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 size-full bg-xela-navy opacity-0 group-data-[failed]/media:opacity-100" aria-hidden="true">
+      <circle cx="470" cy="90" r="43" fill="#94A3B8" opacity=".6"/>
+      <path d="M0 280 158 130l105 98 93-60 172 131 112-82v143H0Z" fill="#060E1F"/>
+      <path d="M0 304h640M0 322h640M0 340h640" stroke="#C8102E" opacity=".7"/>
+    </svg>
+  )}
+  <img src={kind === 'crest' ? crestUrl : `${base.endsWith('/') ? base : `${base}/`}media/${file}`} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager && kind === 'photo' ? 'high' : undefined} decoding="async" class:list={['relative block size-full group-data-[failed]/media:opacity-0', kind === 'crest' ? 'bg-transparent object-contain drop-shadow-[0_12px_28px_rgba(200,16,46,0.45)] [clip-path:circle(47.8%_at_50%_49.9%)]' : 'object-cover']} onerror="this.parentElement.setAttribute('data-failed','')" />
+</span>

@@ -1,0 +1,42 @@
+---
+import Media from './Media.astro';
+import { CLUB, ESTADIO, FINAL_APERTURA_2026 as final, HITOS } from '../data/xelaju';
+---
+<section id="historia" class="section-space border-y border-white/10 bg-xela-navy/65" aria-labelledby="titulo-historia">
+  <div class="wrap space-y-10 sm:space-y-14">
+    <div class="grid min-w-0 gap-6 md:grid-cols-2 md:items-center md:gap-10">
+      <div>
+      <p class="folio">02 / Archivo cronológico</p>
+      <h2 id="titulo-historia" class="chapter" data-reveal>Historia de Xelajú</h2>
+      <p class="max-w-prose text-sm leading-relaxed text-xela-silver">{CLUB.nombre}</p>
+      </div>
+      <figure class="min-w-0">
+        <Media file="parque.jpg" alt="Panorámica del Parque Centroamérica de Quetzaltenango" class="aspect-16/8 border border-white/10" />
+        <figcaption class="mt-2 text-xs text-xela-silver">Parque Centroamérica · <a class="underline" href="https://commons.wikimedia.org/wiki/File:Parque_Central_de_Quetzaltenango,_Guatemala.jpg">Harry Diaz 93</a> · <a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · recorte en pantalla</figcaption>
+      </figure>
+    </div>
+    <ol class="relative space-y-5 border-l border-white/20 pl-4 md:mx-auto md:max-w-4xl md:space-y-0 md:border-0 md:pl-0 md:before:absolute md:before:inset-y-0 md:before:left-1/2 md:before:w-px md:before:bg-white/20" role="list">
+      {HITOS.map(({ fecha, titulo, texto }, index) => (
+        <li data-reveal style={`--stagger:${(index % 3) * 55}ms`} class="relative min-w-0 border-b border-white/10 pb-5 last:border-b-0 last:pb-0 md:w-1/2 md:border-0 md:pb-7 md:odd:pr-7 md:even:ml-auto md:even:pl-7">
+          <p class="folio">{fecha}</p>
+          <h3 class="mt-1.5 text-base leading-snug font-bold">{titulo}</h3>
+          <p class="mt-1 max-w-prose text-sm leading-relaxed text-xela-silver">{texto}</p>
+        </li>
+      ))}
+    </ol>
+    <section class="mx-auto max-w-4xl border-t border-white/15 pt-5" aria-labelledby="titulo-final-apertura">
+      <p class="folio">Corte informativo · <time datetime={final.corte}>18 de diciembre de 2026</time></p>
+      <h3 id="titulo-final-apertura" class="mt-2 font-display text-lg font-bold">Final del Apertura 2026 · Rumbo a la Octava Luna</h3>
+      <dl class="mt-4 grid gap-4 text-sm leading-relaxed sm:grid-cols-2">
+        <div>
+          <dt class="font-semibold">Ida · <time datetime={final.ida.fecha}>{final.ida.etiquetaFecha}</time> · {CLUB.ciudad}</dt>
+          <dd class="text-xela-silver"><a href={final.ida.fuente} class="underline underline-offset-2">Xelajú {final.ida.marcador} {final.rival}</a>, en el {ESTADIO.nombre}. Goles de {final.ida.goles.join(' y ')}.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold">Vuelta programada · <time datetime={final.vuelta.fecha}>{final.vuelta.etiquetaFecha}</time></dt>
+          <dd class="text-xela-silver"><a href={final.vuelta.fuente} class="underline underline-offset-2">{final.vuelta.sede}</a>.</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</section>

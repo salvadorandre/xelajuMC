@@ -1,0 +1,102 @@
+---
+import { DEDICATORIA_ESPECIAL as carta } from '../data/xelaju';
+
+const star = 'M3 0h1v3h3v1H4v3H3V4H0V3h3z';
+const stars = [
+  { position: 'top-3 right-9 size-2.5 sm:top-5 sm:right-14', delay: '100ms' },
+  { position: 'right-3 bottom-10 size-2 sm:right-5', delay: '280ms' },
+  { position: 'bottom-3 left-9 size-3 sm:bottom-5 sm:left-14', delay: '430ms' },
+];
+---
+<section id="carta" class="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="titulo-carta">
+  <div class="mx-auto min-w-0 max-w-3xl">
+    <p class="font-sans text-xs leading-relaxed font-semibold tracking-[.25em] text-xela-moon uppercase">05 / Después del pitazo</p>
+    <h2 id="titulo-carta" class="chapter" data-reveal>Bajo la <span class="text-xela-moon">Octava Luna</span></h2>
+    <details class="letter group relative isolate mt-7 border border-white/10 bg-xela-navy/85 text-xela-bone shadow-[0_0_36px_#c8102e14] backdrop-blur-md hover:border-xela-moon/40 open:border-xela-moon/40 motion-safe:transition-colors motion-safe:duration-500 motion-safe:ease-editorial">
+      <summary class="grid min-h-12 cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-4 p-6 outline-offset-[-6px] focus-visible:outline-xela-moon sm:gap-x-4 sm:p-8 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
+        <span class="seal relative grid size-12 shrink-0 -rotate-9 place-items-center border border-xela-crimson/60 bg-xela-night text-xela-moon group-open:scale-105 group-open:rotate-0 group-open:border-xela-moon/65 group-open:shadow-[0_0_22px_#e2c07d38] motion-safe:transition-[transform,scale,rotate,border-color,box-shadow] motion-safe:duration-700 motion-safe:ease-editorial sm:size-14" aria-hidden="true">
+          <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="size-8 sm:size-9">
+            <path fill="#C8102E" d="M0 2V0h3v1H1v1zm16 12v2h-3v-1h2v-1z"/>
+            <path fill="currentColor" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2z"/>
+            <path fill="#0B1933" d="M9 3h2v1h2v2h1v4h-1v2h-2v1H9v-1h1v-2h1V6h-1V4H9z"/>
+            <path fill="#0B1933" opacity=".35" d="M5 6h2v2H5zm1 4h2v1H6z"/>
+          </svg>
+        </span>
+        <span class="min-w-0 text-balance font-display text-lg leading-snug font-bold tracking-tight sm:text-2xl">Pase a la Octava Luna</span>
+        <span class="letter-action col-span-2 flex min-h-12 w-full items-center justify-center gap-2 justify-self-start border border-xela-moon/50 bg-xela-crimson/20 px-8 py-2 text-center text-xs leading-snug font-semibold text-xela-bone group-hover:bg-xela-crimson/35 group-focus-visible:bg-xela-crimson/35 motion-safe:transition-colors motion-safe:duration-300 sm:w-auto lg:col-span-1">
+          <span class="group-open:hidden">Abrir la dedicatoria</span>
+          <span class="hidden group-open:inline">Cerrar la dedicatoria</span>
+          <span class="text-base leading-none text-xela-moon group-open:rotate-45 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-editorial" aria-hidden="true">+</span>
+        </span>
+        <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" class="pointer-events-none absolute top-1.5 left-1.5 size-3.5 text-xela-moon/65">
+          <path fill="currentColor" d="M0 0h8v1H1v7H0zM3 3h2v2H3z"/>
+          <path fill="#C8102E" d="M0 9h1v3H0zm9-9h3v1H9z"/>
+        </svg>
+        <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" class="pointer-events-none absolute right-1.5 bottom-1.5 size-3.5 rotate-180 text-xela-moon/65">
+          <path fill="currentColor" d="M0 0h8v1H1v7H0zM3 3h2v2H3z"/>
+          <path fill="#C8102E" d="M0 9h1v3H0zm9-9h3v1H9z"/>
+        </svg>
+      </summary>
+      <div class="letter-panel grid grid-rows-[0fr] opacity-0 group-open:grid-rows-[1fr] group-open:opacity-100 motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-700 motion-safe:ease-editorial">
+        <div class="min-h-0 overflow-hidden">
+          <div class="mx-auto max-w-2xl space-y-5 border-t border-xela-moon/20 p-6 font-serif text-base leading-relaxed wrap-anywhere sm:p-10 sm:text-lg md:p-12 md:text-xl">
+            <p class="letter-line text-2xl leading-snug text-xela-moon italic" style="--line-delay: 75ms">{carta.para},</p>
+            {carta.parrafos.map((parrafo, index) => <p class="letter-line" style={`--line-delay: ${145 + index * 75}ms`}>{parrafo}</p>)}
+            <p class="letter-line text-xl text-xela-moon italic" style={`--line-delay: ${145 + carta.parrafos.length * 75}ms`}>{carta.firma}</p>
+          </div>
+        </div>
+      </div>
+      <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        {stars.map(({ position, delay }) => (
+          <svg viewBox="0 0 7 7" shape-rendering="crispEdges" class:list={['letter-star absolute fill-xela-moon opacity-0 group-open:opacity-60', position]} style={`--star-delay: ${delay}`}>
+            <path d={star} />
+          </svg>
+        ))}
+      </div>
+    </details>
+  </div>
+</section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    /* Keep native details content rendered long enough for the grid to close. */
+    .letter::details-content {
+      transition: content-visibility 700ms allow-discrete;
+    }
+
+    @starting-style {
+      .letter[open] .letter-panel {
+        grid-template-rows: 0fr;
+        opacity: 0;
+      }
+    }
+
+    .letter:not([open]) .letter-action {
+      animation: invitation-glow 3s ease-in-out 2;
+    }
+
+    .letter[open] .letter-line {
+      animation: letter-rise 540ms var(--ease-editorial) var(--line-delay, 0ms) both;
+    }
+
+    .letter[open] .letter-star {
+      animation: letter-twinkle 1.7s ease-in-out var(--star-delay, 0ms) 2 backwards;
+    }
+  }
+
+  @keyframes invitation-glow {
+    50% { box-shadow: 0 0 18px #e2c07d25; }
+  }
+
+  @keyframes letter-rise {
+    from { opacity: 0; translate: 0 .75rem; }
+    to { opacity: 1; translate: 0; }
+  }
+
+  @keyframes letter-twinkle {
+    0% { opacity: 0; }
+    40% { opacity: .85; }
+    78% { opacity: .25; }
+    100% { opacity: .6; }
+  }
+</style>

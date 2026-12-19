@@ -1,0 +1,19 @@
+---
+import Media from './Media.astro';
+import { CLUB } from '../data/xelaju';
+---
+<section id="inicio" class="relative isolate overflow-hidden border-b border-white/10" aria-labelledby="titulo">
+  <Media file="estadio.jpg" alt="" eager layer class="inset-0 -z-20 opacity-45" />
+  <div class="absolute inset-0 -z-10 bg-linear-to-r from-xela-night via-xela-night/85 to-xela-night/25"></div>
+  <div class="absolute inset-0 -z-10 bg-linear-to-t from-xela-night via-transparent"></div>
+  <div class="wrap py-12 sm:py-20 lg:py-24">
+    <div class="grid items-center gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(7rem,24%)]">
+      <div>
+        <p class="folio mb-4"><time datetime={CLUB.fundacion}>{CLUB.fundacion.slice(0, 4)}</time> · {CLUB.ciudad}</p>
+        <h1 id="titulo" class="max-w-2xl text-balance font-display text-[clamp(1.875rem,5.7vw,3.75rem)] leading-[1.1] font-extrabold tracking-tight">El orgullo de Los Altos</h1>
+      </div>
+      <Media alt={`Escudo del ${CLUB.nombre}`} kind="crest" eager class="aspect-square w-24 justify-self-start sm:w-full sm:max-w-64 sm:justify-self-end" />
+    </div>
+   
+  </div>
+</section>

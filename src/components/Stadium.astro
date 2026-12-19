@@ -1,0 +1,20 @@
+---
+import Media from './Media.astro';
+import { ESTADIO } from '../data/xelaju';
+---
+<section id="estadio" class="relative isolate overflow-hidden border-y border-white/10 bg-xela-navy" aria-labelledby="titulo-estadio">
+  <figure class="relative isolate overflow-hidden">
+    <Media file="estadio.jpg" alt="Vista del Estadio Mario Camposeco en Quetzaltenango" layer class="-inset-y-[12%] inset-x-0 -z-20 motion-safe:md:supports-[animation-timeline:view()]:[animation:stadium-drift_linear_both] motion-safe:md:supports-[animation-timeline:view()]:[animation-timeline:view()]" />
+    <div class="absolute inset-0 -z-10 bg-linear-to-r from-xela-night via-xela-night/85 to-xela-night/30"></div>
+    <div class="wrap section-space">
+      <p class="folio">04 / El Templo</p>
+      <h2 id="titulo-estadio" class="chapter" data-reveal>{ESTADIO.nombre}</h2>
+      <dl class="mt-8 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-3 sm:max-w-3xl">
+        <div><dt class="folio">Inauguración</dt><dd class="mt-1 font-display text-lg leading-snug sm:text-xl"><time datetime={ESTADIO.inaugurado}>{ESTADIO.fechaInauguracion}</time></dd></div>
+        <div><dt class="folio">Capacidad · espectadores</dt><dd class="mt-1 font-display text-2xl sm:text-3xl">{ESTADIO.aforo}</dd></div>
+        <div><dt class="folio">Nombre original</dt><dd class="mt-1 font-display text-2xl sm:text-3xl">{ESTADIO.nombreOriginal}</dd></div>
+      </dl>
+      <figcaption class="mt-6 text-xs"><a href="https://commons.wikimedia.org/wiki/File:MarioCamposeco.jpg" class="underline">Foto del estadio · ficha y créditos en Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" class="underline">CC0</a></figcaption>
+    </div>
+  </figure>
+</section>

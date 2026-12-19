@@ -1,0 +1,30 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import PixelSkyBackground from '../components/PixelSkyBackground.astro';
+---
+<!doctype html>
+<html lang="es-GT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Siete lunas de Xelajú MC y una carta para ti. Una dedicatoria en rojo y azul." />
+    <meta name="theme-color" content="#060E1F" />
+    <meta property="og:title" content="Bajo las Lunas de Xelajú" />
+    <meta property="og:description" content="Un archivo nocturno de los Superchivos y una dedicatoria bajo la Octava Luna." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <title>Bajo las Lunas de Xelajú · Archivo de Los Altos</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <PixelSkyBackground />
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <slot />
+  </body>
+</html>
+<script>
+  import '../scripts/editorial';
+</script>

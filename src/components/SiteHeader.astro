@@ -1,0 +1,15 @@
+---
+import Media from './Media.astro';
+---
+<header class="sticky top-0 z-10 border-b border-white/10 bg-xela-night/90 backdrop-blur-md">
+  <div class="wrap flex flex-wrap items-center justify-between gap-x-5 gap-y-3 py-3">
+    <a class="flex items-center gap-3 font-bold" href="#inicio"><Media alt="" kind="crest" eager class="size-9" /><span class="font-display text-lg tracking-tight">Bajo las Lunas <span class="text-xela-silver">de Xelajú</span></span></a>
+    <nav class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-xela-silver [&_a]:py-2 [&_a:hover]:text-xela-bone [&_a[aria-current]]:text-xela-bone [&_a[aria-current]]:underline [&_a[aria-current]]:decoration-xela-crimson [&_a[aria-current]]:underline-offset-8" aria-label="Principal">
+      <a href="#lunas">Lunas</a>
+      <a href="#historia">Historia</a>
+      <a href="#goleadores">Goleadores</a>
+      <a href="#estadio">Estadio</a>
+      <a href="#carta">Para ti</a>
+    </nav>
+  </div>
+</header>
