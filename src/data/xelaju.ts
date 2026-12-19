@@ -98,7 +98,7 @@ export const DEDICATORIA_ESPECIAL = {
   para: 'Con especial cariño para ti',
   parrafos: [
     'Admiro el cariño con el que acompañas a Xelajú. Hay algo muy bonito en la forma en que vives cada Luna: no solo como un título, sino como una alegría que merece recordarse y compartirse.',
-    'Hice este espacio especialmente para ti. Espero que disfrutes recorrerlo y que vengan muchas noches más para celebrar en el Mario Camposeco.',
+    'Hice este espacio especialmente para ti. Espero que disfrutes recorrerlo y que vengan muchas noches más para celebrar en el Mario Camposeco. ',
   ],
   firma: 'Con aprecio, André Salvador',
 };
