@@ -1,5 +1,5 @@
 ---
-import { COPAS, INTERNACIONALES, LUNAS } from '../data/xelaju';
+import { COPAS, FINAL_APERTURA_2026, INTERNACIONALES, LUNAS } from '../data/xelaju';
 const phases = [
   'M32 5a27 27 0 1 1 0 54c17-10 17-44 0-54',
   'M32 5a27 27 0 1 1 0 54Z',
@@ -12,15 +12,15 @@ const phases = [
 ---
 <section id="lunas" class="wrap section-space" aria-labelledby="titulo-lunas">
   <p class="folio">01 / Liga Nacional</p>
-  <h2 id="titulo-lunas" class="chapter" data-reveal>Constelación <span class="text-xela-moon">de las 7 lunas</span></h2>
-  <ol class="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5" role="list">
+  <h2 id="titulo-lunas" class="chapter" data-reveal>Constelación <span class="text-xela-moon">de las {LUNAS.length} lunas</span></h2>
+  <ol class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" role="list">
     {LUNAS.map((luna, index) => (
       <li class="min-w-0" data-reveal style={`--stagger:${(index % 4) * 45}ms`}>
-        <details class="group border border-white/15 bg-xela-night/75 open:border-xela-moon/50">
+        <details class:list={['group border bg-xela-night/75 open:border-xela-moon/50', luna.torneo === FINAL_APERTURA_2026.torneo ? 'border-xela-moon/50' : 'border-white/15']}>
           <summary class="grid min-h-12 cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-4 hover:bg-xela-moon/10 lg:gap-2">
             <svg viewBox="0 0 64 64" class="size-8 text-xela-moon motion-safe:transition-transform motion-safe:group-hover:scale-105" aria-hidden="true">
               <circle cx="32" cy="32" r="27" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".45"/>
-              <path d={phases[index]} fill="currentColor"/>
+              {luna.torneo === FINAL_APERTURA_2026.torneo ? <circle cx="32" cy="32" r="27" fill="currentColor" /> : <path d={phases[index]} fill="currentColor"/>}
             </svg>
             <span class="min-w-0"><span class="block text-sm font-bold text-xela-moon">{luna.torneo}</span><span class="mt-1 block text-xs font-medium">{luna.rival}</span></span>
             <span aria-hidden="true" class="text-xela-moon motion-safe:transition-transform group-open:rotate-45">+</span>

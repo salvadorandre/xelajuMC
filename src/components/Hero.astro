@@ -1,6 +1,6 @@
 ---
 import Media from './Media.astro';
-import { CLUB } from '../data/xelaju';
+import { CLUB, FINAL_APERTURA_2026, LUNAS } from '../data/xelaju';
 ---
 <section id="inicio" class="relative isolate overflow-hidden border-b border-white/10" aria-labelledby="titulo">
   <Media file="estadio.jpg" alt="" eager layer class="inset-0 -z-20 opacity-45" />
@@ -11,8 +11,12 @@ import { CLUB } from '../data/xelaju';
       <div>
         <p class="folio mb-4"><time datetime={CLUB.fundacion}>{CLUB.fundacion.slice(0, 4)}</time> · {CLUB.ciudad}</p>
         <h1 id="titulo" class="max-w-2xl text-balance font-display text-[clamp(1.875rem,5.7vw,3.75rem)] leading-[1.1] font-extrabold tracking-tight">El orgullo de Los Altos</h1>
+        <p class="mt-4 text-sm font-semibold text-xela-moon">{FINAL_APERTURA_2026.titulo}</p>
       </div>
-      <Media alt={`Escudo del ${CLUB.nombre}`} kind="crest" eager class="aspect-square w-24 justify-self-start sm:w-full sm:max-w-64 sm:justify-self-end" />
+      <figure class="w-24 justify-self-start sm:w-full sm:max-w-64 sm:justify-self-end">
+        <Media alt={`Escudo del ${CLUB.nombre}`} kind="crest" eager class="aspect-square w-full" />
+        <figcaption class="relative mx-auto mt-3 w-fit whitespace-nowrap rounded-full border border-xela-moon/50 bg-xela-night/85 px-3 py-1 text-center text-xs font-semibold tracking-widest text-xela-moon uppercase">{LUNAS.length} lunas</figcaption>
+      </figure>
     </div>
    
   </div>

@@ -18,6 +18,7 @@ export const LUNAS: readonly Luna[] = [
   { torneo: 'Clausura 2012', rival: 'Municipal', dato: '3–1 en penales, en el Mario Camposeco.' },
   { torneo: 'Clausura 2023', rival: 'Antigua GFC', dato: '3–0 en la vuelta; 3–2 en el global.' },
   { torneo: 'Apertura 2024', rival: 'Cobán Imperial', dato: '3–2 global, definido en tiempo extra.' },
+  { torneo: 'Apertura 2026', rival: 'CSD Municipal', dato: '3–2 global; Yair Jaén marcó el empate decisivo en El Trébol.' },
 ];
 
 export const COPAS = [
@@ -59,6 +60,7 @@ export const HITOS: readonly Hito[] = [
   { fecha: '1961–62', titulo: 'Primer campeón departamental', texto: 'Xelajú vence 3–2 a Comunicaciones en el desempate.' },
   { fecha: '1995–96', titulo: 'Gol de oro', texto: 'El tiempo extra decide la tercera luna.' },
   { fecha: '2023–2024', titulo: 'Dos nuevas lunas', texto: 'Clausura 2023 y Apertura 2024.' },
+  { fecha: '20.12.2026', titulo: 'La Octava Luna', texto: 'Xelajú iguala los ocho títulos de Aurora FC en el tercer lugar del palmarés liguero.' },
 ];
 
 export interface Goleador { nombre: string; goles?: number }
@@ -76,8 +78,12 @@ export const ESTADIO = {
 } as const;
 
 export const FINAL_APERTURA_2026 = {
-  corte: '2026-12-18',
-  rival: 'Municipal',
+  torneo: 'Apertura 2026',
+  titulo: 'Campeones Apertura 2026 · La Octava Luna',
+  rival: 'CSD Municipal',
+  global: '3–2',
+  tecnico: 'Roberto Hernández',
+  clasificacion: 'Copa Centroamericana 2027',
   ida: {
     fecha: '2026-12-17',
     etiquetaFecha: '17 de diciembre',
@@ -88,8 +94,10 @@ export const FINAL_APERTURA_2026 = {
   vuelta: {
     fecha: '2026-12-20',
     etiquetaFecha: '20 de diciembre',
+    marcador: '1–1',
+    gol: 'Yair Jaén',
     sede: 'Estadio Manuel Felipe Carrera (El Trébol)',
-    fuente: 'https://gfs.guatefutbol.com/previa/11689',
+    fuente: 'https://gfs.guatefutbol.com/narracion/11689',
   },
 } as const;
 
@@ -98,7 +106,7 @@ export const DEDICATORIA_ESPECIAL = {
   para: 'Con especial cariño para ti',
   parrafos: [
     'Admiro el cariño con el que acompañas a Xelajú. Hay algo muy bonito en la forma en que vives cada Luna: no solo como un título, sino como una alegría que merece recordarse y compartirse.',
-    'Hice este espacio especialmente para ti. Espero que disfrutes recorrerlo y que vengan muchas noches más para celebrar en el Mario Camposeco.',
+    'Hice este espacio especialmente para ti. Espero que disfrutes recorrerlo. Hoy la Octava Luna ya es una realidad, y me alegra poder celebrar contigo lo que significa para ti.',
   ],
   firma: 'Con aprecio, André Salvador',
 };

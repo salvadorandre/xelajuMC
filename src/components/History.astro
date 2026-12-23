@@ -24,16 +24,17 @@ import { CLUB, ESTADIO, FINAL_APERTURA_2026 as final, HITOS } from '../data/xela
       ))}
     </ol>
     <section class="mx-auto max-w-4xl border-t border-white/15 pt-5" aria-labelledby="titulo-final-apertura">
-      <p class="folio">Corte informativo · <time datetime={final.corte}>18 de diciembre de 2026</time></p>
-      <h3 id="titulo-final-apertura" class="mt-2 font-display text-lg font-bold">Final del Apertura 2026 · Rumbo a la Octava Luna</h3>
+      <p class="folio">Liga Nacional · <time datetime={final.vuelta.fecha}>20 de diciembre de 2026</time></p>
+      <h3 id="titulo-final-apertura" class="mt-2 font-display text-lg font-bold text-xela-moon">{final.titulo}</h3>
+      <p class="mt-2 text-sm text-xela-silver">{final.global} global · DT: {final.tecnico} · Clasificación a la {final.clasificacion}.</p>
       <dl class="mt-4 grid gap-4 text-sm leading-relaxed sm:grid-cols-2">
         <div>
           <dt class="font-semibold">Ida · <time datetime={final.ida.fecha}>{final.ida.etiquetaFecha}</time> · {CLUB.ciudad}</dt>
           <dd class="text-xela-silver"><a href={final.ida.fuente} class="underline underline-offset-2">Xelajú {final.ida.marcador} {final.rival}</a>, en el {ESTADIO.nombre}. Goles de {final.ida.goles.join(' y ')}.</dd>
         </div>
         <div>
-          <dt class="font-semibold">Vuelta programada · <time datetime={final.vuelta.fecha}>{final.vuelta.etiquetaFecha}</time></dt>
-          <dd class="text-xela-silver"><a href={final.vuelta.fuente} class="underline underline-offset-2">{final.vuelta.sede}</a>.</dd>
+          <dt class="font-semibold">Vuelta · <time datetime={final.vuelta.fecha}>{final.vuelta.etiquetaFecha}</time> · El Trébol</dt>
+          <dd class="text-xela-silver"><a href={final.vuelta.fuente} class="underline underline-offset-2">{final.rival} {final.vuelta.marcador} Xelajú</a> en el {final.vuelta.sede}. Gol decisivo de {final.vuelta.gol}.</dd>
         </div>
       </dl>
     </section>
